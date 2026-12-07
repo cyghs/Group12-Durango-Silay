@@ -1,0 +1,44 @@
+WATER PIPE LEAK EQUATION SOLVER - Bisection Method (C)
+
+COMPILE:
+  gcc leak_solver.c -o leak_solver -lm
+
+RUN:
+  leak_solver.exe   (Windows)   or   ./leak_solver   (Linux/macOS)
+
+STEPS:
+  1. Choose an equation model (1-4) and enter its constants.
+  2. Enter the observed measurement (Pa, bar, or L/s).
+  3. Enter the location interval [a, b] in meters (a < b).
+  4. Enter the tolerance (e.g., 0.0001).
+  The program prints each bisection iteration and the estimated leak location.
+
+SAMPLE INPUTS:
+  A) Linear:      model 1, P0=500000, k=2000, observed=420000, [0,100]  -> 40 m
+  B) Exponential: model 3, Q0=50, k=0.02, observed=30, [0,50]           -> ~25.54 m
+  C) No solution: model 1, P0=500000, k=2000, observed=100000, [0,100]  -> "No solution found"
+  D) Endpoint:    model 1, P0=500000, k=2000, observed=500000, [0,100]  -> 0 m
+
+NOTE: Bisection needs f(a)-observed and f(b)-observed to have opposite signs.
+
+------------------------------------------------------------
+GUI VERSION (Windows only): leak_solver_gui.c
+  Compile: gcc leak_solver_gui.c -o leak_solver_gui.exe -mwindows -lm
+  Run:     leak_solver_gui.exe
+  Pick a model, fill in p1/p2/p3 (see the equation shown under the dropdown),
+  enter observed value, interval a and b, tolerance, then click SOLVE.
+  The iteration table and estimated leak location appear in the box below.
+  The boxes are pre-filled with sample A (expected answer: 40 m).
+
+------------------------------------------------------------
+JAVA GUI VERSION (3 modules): works on Windows, macOS, Linux
+  Files:    Main.java            (GUI + main)
+            PipeEquation.java    (equation model f(x), g(x))
+            BisectionSolver.java (bisection method)
+  Requires: JDK 8 or newer. Keep all three files in the same folder.
+  Compile:  javac *.java
+  Run:      java Main
+  Choose a model, fill in the constants, observed value, interval a/b and
+  tolerance, then click Solve. The iteration table appears on the right and
+  the estimated leak location at the bottom. The fields are pre-filled with
+  sample A (expected answer: 40 m). Clear resets the inputs.
